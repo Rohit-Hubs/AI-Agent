@@ -1,0 +1,14 @@
+{
+  "memories:rohith": {
+    "99b7e309-f591-48fb-8b21-32f589372d20": {
+      "content": "User loves going to the gym, focuses on heavy lifting/strength training, and is highly disciplined about hitting new personal records (PRs).",
+      "context": "Updated to include the user's passion for PRs and discipline in strength training.",
+      "category": "preference",
+      "importance": 8,
+      "emotion": "focused",
+      "created_at": "2026-05-16T13:59:02.483804+00:00",
+      "updated_at": "2026-05-16T13:59:02.483804+00:00",
+      "memory_id": "99b7e309-f591-48fb-8b21-32f589372d20"
+    }
+  }
+}

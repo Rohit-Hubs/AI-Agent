@@ -26,5 +26,8 @@ class State:
     memory_count: int = field(default=0)
     """Total memories stored in this session — tracked for diagnostics."""
 
+    mood: str = field(default="neutral")
+    """The current detected emotional state of the user."""
+
 
 __all__ = ["State"]

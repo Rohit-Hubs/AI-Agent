@@ -41,8 +41,13 @@ def load_chat_model(model: str) -> BaseChatModel:
                 "Install langchain-google-genai: pip install langchain-google-genai"
             ) from e
 
+        # Ensure the name is just the ID, not models/ID
+        model_id = name
+        if "/" in model_id:
+            model_id = model_id.split("/")[-1]
+            
         return ChatGoogleGenerativeAI(
-            model=name,
+            model=model_id,
             temperature=0.7,
             convert_system_message_to_human=False,
         )

@@ -9,5 +9,5 @@ git branch -M main
 
 # 3. Commit and Push
 git add .
-git commit -m "Initial commit with full project files"
+git commit -m "🚀 Advanced Memory Agent: Added Web Search, Autonomous Reflection, and Rich UI"
 git push -u origin main

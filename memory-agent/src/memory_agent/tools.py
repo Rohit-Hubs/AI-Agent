@@ -11,6 +11,7 @@ from typing import Optional
 
 from langchain_core.tools import tool
 from langgraph.store.base import BaseStore
+from langchain_community.tools.tavily_search import TavilySearchResults
 
 
 # ═════════════════════════════════════════════════════════════════
@@ -89,8 +90,21 @@ def get_all_memories() -> str:
     raise NotImplementedError
 
 
+@tool
+def web_search(query: str) -> str:
+    """Search the web for real-time information, news, or facts.
+
+    Use this when you don't know the answer to a question or need
+    up-to-date information that isn't in your memory.
+
+    Args:
+        query: The search query.
+    """
+    raise NotImplementedError
+
+
 # Public list for bind_tools — these contain valid JSON schemas
-MEMORY_TOOLS = [upsert_memory, delete_memory, search_memories, get_all_memories]
+MEMORY_TOOLS = [upsert_memory, delete_memory, search_memories, get_all_memories, web_search]
 
 
 # ═════════════════════════════════════════════════════════════════
@@ -198,10 +212,32 @@ async def _get_all_memories_impl(
     return "\n".join(lines)
 
 
+async def _web_search_impl(
+    query: str,
+    *,
+    user_id: str,
+    store: BaseStore,
+) -> str:
+    """Search the web using Tavily."""
+    search = TavilySearchResults(max_results=5)
+    try:
+        results = await search.ainvoke(query)
+        if isinstance(results, list):
+            formatted = "\n\n".join(
+                f"Source: {r.get('url', 'N/A')}\nContent: {r.get('content', '')}"
+                for r in results
+            )
+            return f"Web Search Results for '{query}':\n\n{formatted}"
+        return str(results)
+    except Exception as e:
+        return f"❌ Search failed: {e}"
+
+
 # Graph-internal dispatch map: tool_name → impl function
 TOOL_IMPLS = {
     "upsert_memory":   _upsert_memory_impl,
     "delete_memory":   _delete_memory_impl,
     "search_memories": _search_memories_impl,
     "get_all_memories": _get_all_memories_impl,
+    "web_search":      _web_search_impl,
 }

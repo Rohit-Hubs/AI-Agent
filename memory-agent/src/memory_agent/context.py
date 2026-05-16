@@ -16,7 +16,7 @@ class Context:
     """The ID of the user to remember in the conversation."""
 
     model: Annotated[str, {"__template_metadata__": {"kind": "llm"}}] = field(
-        default="gemini/gemini-2.5-flash",
+        default="gemini/gemini-flash-latest",
         metadata={
             "description": "The name of the language model to use for the agent. "
             "Should be in the form: provider/model-name."
